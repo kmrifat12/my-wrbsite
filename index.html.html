@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KM Rifat - Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            background: #0a0a0a;
+            min-height: 100vh;
+        }
+
+        /* 3D Perspective Container */
+        .scene {
+            perspective: 1000px;
+            width: 100vw;
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Animated Background Layer */
+        .background-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            background: url('https://kimi-web-img.moonshot.cn/img/wallpapers.com/899e6c192c91340d60b231bb8c06dde985d400b8.jpg') center/cover no-repeat;
+            animation: bgZoom 20s ease-in-out infinite alternate;
+        }
+
+        .background-layer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0,0,0,0.4) 0%, rgba(20,0,40,0.6) 100%);
+            z-index: 1;
+        }
+
+        @keyframes bgZoom {
+            0% { transform: scale(1) translate(0, 0); }
+            50% { transform: scale(1.1) translate(-1%, -1%); }
+            100% { transform: scale(1.05) translate(1%, 0.5%); }
+        }
+
+        /* Floating Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            animation: floatUp linear infinite;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
+
+        /* Main Layout */
+        .main-layout {
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+            z-index: 10;
+            max-width: 1400px;
+            width: 100%;
+        }
+
+        /* Main Content Card - 3D Tilt */
+        .main-card {
+            position: relative;
+            flex: 1;
+            max-width: 900px;
+            padding: 60px 40px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            box-shadow:
+                    0 25px 50px rgba(0, 0, 0, 0.5),
+                    0 0 100px rgba(138, 43, 226, 0.2),
+                    inset 0 0 60px rgba(255, 255, 255, 0.05);
+            transform-style: preserve-3d;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: cardFloat 6s ease-in-out infinite;
+        }
+
+        .main-card:hover {
+            box-shadow:
+                    0 35px 70px rgba(0, 0, 0, 0.6),
+                    0 0 150px rgba(138, 43, 226, 0.3),
+                    inset 0 0 80px rgba(255, 255, 255, 0.1);
+        }
+
+        @keyframes cardFloat {
+            0%, 100% { transform: translateY(0px) rotateX(0deg) rotateY(0deg); }
+            25% { transform: translateY(-10px) rotateX(2deg) rotateY(-2deg); }
+            50% { transform: translateY(-5px) rotateX(-1deg) rotateY(1deg); }
+            75% { transform: translateY(-15px) rotateX(1deg) rotateY(-1deg); }
+        }
+
+        /* QR Code Sidebar */
+        .qr-sidebar {
+            width: 220px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            z-index: 10;
+        }
+
+        .qr-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.4s ease;
+            transform-style: preserve-3d;
+            animation: cardFloat 6s ease-in-out infinite;
+        }
+
+        .qr-card:nth-child(2) { animation-delay: 2s; }
+        .qr-card:nth-child(3) { animation-delay: 4s; }
+
+        .qr-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .qr-title {
+            color: #fff;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .qr-container {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 15px;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .qr-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .qr-container canvas {
+            width: 100% !important;
+            height: 100% !important;
+        }
+
+        .qr-url {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.7rem;
+            margin-top: 10px;
+            word-break: break-all;
+        }
+
+        /* Name Styling - 3D Text */
+        .name-container {
+            text-align: center;
+            margin-bottom: 30px;
+            transform-style: preserve-3d;
+        }
+
+        .name {
+            font-size: 5rem;
+            font-weight: 900;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 8px;
+            text-shadow:
+                    0 1px 0 #ccc,
+                    0 2px 0 #c9c9c9,
+                    0 3px 0 #bbb,
+                    0 4px 0 #b9b9b9,
+                    0 5px 0 #aaa,
+                    0 6px 1px rgba(0,0,0,.1),
+                    0 0 5px rgba(0,0,0,.1),
+                    0 1px 3px rgba(0,0,0,.3),
+                    0 3px 5px rgba(0,0,0,.2),
+                    0 5px 10px rgba(0,0,0,.25),
+                    0 10px 10px rgba(0,0,0,.2),
+                    0 20px 20px rgba(0,0,0,.15),
+                    0 0 40px rgba(138, 43, 226, 0.5);
+            animation: nameGlow 3s ease-in-out infinite alternate;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .name:hover {
+            text-shadow:
+                    0 1px 0 #ccc,
+                    0 2px 0 #c9c9c9,
+                    0 3px 0 #bbb,
+                    0 4px 0 #b9b9b9,
+                    0 5px 0 #aaa,
+                    0 6px 1px rgba(0,0,0,.1),
+                    0 0 5px rgba(0,0,0,.1),
+                    0 1px 3px rgba(0,0,0,.3),
+                    0 3px 5px rgba(0,0,0,.2),
+                    0 5px 10px rgba(0,0,0,.25),
+                    0 10px 10px rgba(0,0,0,.2),
+                    0 20px 20px rgba(0,0,0,.15),
+                    0 0 80px rgba(138, 43, 226, 0.8),
+                    0 0 120px rgba(255, 0, 255, 0.4);
+            transform: scale(1.05);
+        }
+
+        @keyframes nameGlow {
+            0% { text-shadow: 0 1px 0 #ccc, 0 2px 0 #c9c9c9, 0 3px 0 #bbb, 0 4px 0 #b9b9b9, 0 5px 0 #aaa, 0 6px 1px rgba(0,0,0,.1), 0 0 5px rgba(0,0,0,.1), 0 1px 3px rgba(0,0,0,.3), 0 3px 5px rgba(0,0,0,.2), 0 5px 10px rgba(0,0,0,.25), 0 10px 10px rgba(0,0,0,.2), 0 20px 20px rgba(0,0,0,.15), 0 0 40px rgba(138, 43, 226, 0.5); }
+            100% { text-shadow: 0 1px 0 #ccc, 0 2px 0 #c9c9c9, 0 3px 0 #bbb, 0 4px 0 #b9b9b9, 0 5px 0 #aaa, 0 6px 1px rgba(0,0,0,.1), 0 0 5px rgba(0,0,0,.1), 0 1px 3px rgba(0,0,0,.3), 0 3px 5px rgba(0,0,0,.2), 0 5px 10px rgba(0,0,0,.25), 0 10px 10px rgba(0,0,0,.2), 0 20px 20px rgba(0,0,0,.15), 0 0 60px rgba(138, 43, 226, 0.8), 0 0 100px rgba(255, 0, 255, 0.3); }
+        }
+
+        /* Welcome Text */
+        .welcome-text {
+            text-align: center;
+            font-size: 1.8rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 40px;
+            font-weight: 300;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            animation: fadeInUp 1.5s ease-out;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+        }
+
+        @keyframes fadeInUp {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Contact Button */
+        .contact-btn-container {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .contact-btn {
+            display: inline-block;
+            padding: 18px 50px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #fff;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+            transform-style: preserve-3d;
+        }
+
+        .contact-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .contact-btn:hover::before {
+            left: 100%;
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.6);
+        }
+
+        /* Social Buttons Grid */
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 16px 24px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 15px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+        }
+
+        .social-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent 0%, rgba(255,255,255,0.1) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .social-btn:hover::before {
+            opacity: 1;
+        }
+
+        .social-btn:hover {
+            transform: translateY(-8px) rotateX(10deg);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .social-btn i {
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .social-btn:hover i {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        /* Social Button Colors */
+        .facebook { background: linear-gradient(135deg, rgba(59, 89, 152, 0.8), rgba(59, 89, 152, 0.4)); }
+        .facebook:hover { box-shadow: 0 20px 40px rgba(59, 89, 152, 0.5); }
+
+        .tiktok { background: linear-gradient(135deg, rgba(0, 0, 0, 0.8), rgba(255, 0, 80, 0.4)); }
+        .tiktok:hover { box-shadow: 0 20px 40px rgba(255, 0, 80, 0.5); }
+
+        .instagram { background: linear-gradient(135deg, rgba(225, 48, 108, 0.8), rgba(88, 81, 219, 0.4)); }
+        .instagram:hover { box-shadow: 0 20px 40px rgba(225, 48, 108, 0.5); }
+
+        .linkedin { background: linear-gradient(135deg, rgba(0, 119, 181, 0.8), rgba(0, 119, 181, 0.4)); }
+        .linkedin:hover { box-shadow: 0 20px 40px rgba(0, 119, 181, 0.5); }
+
+        .twitter { background: linear-gradient(135deg, rgba(29, 161, 242, 0.8), rgba(29, 161, 242, 0.4)); }
+        .twitter:hover { box-shadow: 0 20px 40px rgba(29, 161, 242, 0.5); }
+
+        .youtube { background: linear-gradient(135deg, rgba(255, 0, 0, 0.8), rgba(255, 0, 0, 0.4)); }
+        .youtube:hover { box-shadow: 0 20px 40px rgba(255, 0, 0, 0.5); }
+
+        .github { background: linear-gradient(135deg, rgba(36, 41, 46, 0.8), rgba(36, 41, 46, 0.4)); }
+        .github:hover { box-shadow: 0 20px 40px rgba(36, 41, 46, 0.5); }
+
+        .discord { background: linear-gradient(135deg, rgba(88, 101, 242, 0.8), rgba(88, 101, 242, 0.4)); }
+        .discord:hover { box-shadow: 0 20px 40px rgba(88, 101, 242, 0.5); }
+
+        .telegram { background: linear-gradient(135deg, rgba(0, 136, 204, 0.8), rgba(0, 136, 204, 0.4)); }
+        .telegram:hover { box-shadow: 0 20px 40px rgba(0, 136, 204, 0.5); }
+
+        .whatsapp { background: linear-gradient(135deg, rgba(37, 211, 102, 0.8), rgba(37, 211, 102, 0.4)); }
+        .whatsapp:hover { box-shadow: 0 20px 40px rgba(37, 211, 102, 0.5); }
+
+        /* Contact Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: rgba(20, 20, 40, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 25px;
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            transform: scale(0.8) rotateY(90deg);
+            transition: transform 0.5s ease;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1) rotateY(0deg);
+        }
+
+        .modal-title {
+            font-size: 2rem;
+            color: #fff;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 2rem;
+            color: #fff;
+            cursor: pointer;
+            background: none;
+            border: none;
+            transition: transform 0.3s ease;
+        }
+
+        .modal-close:hover {
+            transform: rotate(90deg);
+        }
+
+        .contact-info {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 2;
+            font-size: 1.1rem;
+        }
+
+        .contact-info i {
+            margin-right: 10px;
+            color: #667eea;
+        }
+
+        /* Click Animation for Name */
+        .click-ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(138, 43, 226, 0.6);
+            transform: scale(0);
+            animation: ripple 0.6s ease-out;
+            pointer-events: none;
+        }
+
+        @keyframes ripple {
+            to { transform: scale(4); opacity: 0; }
+        }
+
+        /* Typewriter effect for welcome text */
+        .typewriter {
+            overflow: hidden;
+            border-right: 3px solid rgba(255, 255, 255, 0.8);
+            white-space: nowrap;
+            animation: typing 3s steps(30) 1s forwards, blink 0.75s step-end infinite;
+            width: 0;
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes blink {
+            50% { border-color: transparent; }
+        }
+
+        /* Decorative elements */
+        .decoration-circle {
+            position: fixed;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(138, 43, 226, 0.3) 0%, transparent 70%);
+            z-index: 1;
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 0.8; }
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .main-layout {
+                flex-direction: column;
+                align-items: center;
+            }
+            .qr-sidebar {
+                width: 100%;
+                max-width: 900px;
+                flex-direction: row;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            .qr-card {
+                width: 200px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .name { font-size: 3rem; letter-spacing: 4px; }
+            .welcome-text { font-size: 1.2rem; }
+            .main-card { padding: 40px 20px; }
+            .social-grid { grid-template-columns: 1fr; }
+            .qr-sidebar { flex-direction: column; align-items: center; }
+            .qr-card { width: 200px; }
+        }
+    </style>
+    <base target="_blank">
+</head>
+<body>
+<div class="scene">
+    <!-- Background -->
+    <div class="background-layer"></div>
+
+    <!-- Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Decorative Circles -->
+    <div class="decoration-circle" style="width: 300px; height: 300px; top: 10%; left: 10%;"></div>
+    <div class="decoration-circle" style="width: 200px; height: 200px; bottom: 20%; right: 10%; animation-delay: 2s;"></div>
+    <div class="decoration-circle" style="width: 150px; height: 150px; top: 50%; left: 80%; animation-delay: 1s;"></div>
+
+    <div class="main-layout">
+        <!-- Main Card -->
+        <div class="main-card" id="mainCard">
+            <div class="name-container">
+                <h1 class="name" id="nameText">KM RIFAT</h1>
+            </div>
+
+            <div class="welcome-text">
+                <span class="typewriter">Welcome to My Portfolio Website</span>
+            </div>
+
+            <div class="contact-btn-container">
+                <button class="contact-btn" id="contactBtn">
+                    <i class="fas fa-envelope"></i> Contact Me
+                </button>
+            </div>
+
+            <div class="social-grid">
+                <a href="https://www.facebook.com/kmrifat1212" class="social-btn facebook" onclick="showAlert('Facebook')">
+                    <i class="fab fa-facebook-f"></i> Facebook
+                </a>
+                <a href="https://www.tiktok.com/@kmrifat99" class="social-btn tiktok" onclick="showAlert('TikTok')">
+                    <i class="fab fa-tiktok"></i> TikTok
+                </a>
+                <a href="https://www.instagram.com/kmrifat7460?igsh=MTBkMjVlMDVoemYyYg==" class="social-btn instagram" onclick="showAlert('Instagram')">
+                    <i class="fab fa-instagram"></i> Instagram
+                </a>
+                <a href="https://www.linkedin.com/in/km-rifat-237624315?utm_source=share_via&utm_content=profile&utm_medium=member_android" class="social-btn linkedin" onclick="showAlert('LinkedIn')">
+                    <i class="fab fa-linkedin-in"></i> LinkedIn
+                </a>
+                <a href="https://x.com/RifatKhan0077" class="social-btn twitter" onclick="showAlert('Twitter/X')">
+                    <i class="fab fa-x-twitter"></i> Twitter/X
+                </a>
+                <a href="https://www.youtube.com/@kmrifat12" class="social-btn youtube" onclick="showAlert('YouTube')">
+                    <i class="fab fa-youtube"></i> YouTube
+                </a>
+                <a href="https://github.com/kmrifat12" class="social-btn github" onclick="showAlert('GitHub')">
+                    <i class="fab fa-github"></i> GitHub
+                </a>
+                <a href="https://discord.gg/y5EfeQdy" class="social-btn discord" onclick="showAlert('Discord')">
+                    <i class="fab fa-discord"></i> Discord
+                </a>
+                <a href="t.me/Kmrifat1" class="social-btn telegram" onclick="showAlert('Telegram')">
+                    <i class="fab fa-telegram-plane"></i> Telegram
+                </a>
+                <a href="https://wa.me/qr/OGEKAH3OCI6SG1" class="social-btn whatsapp" onclick="showAlert('WhatsApp')">
+                    <i class="fab fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+
+        <!-- QR Code Sidebar -->
+        <div class="qr-sidebar">
+            <div class="qr-card">
+                <div class="qr-title">
+                    <i class="fab fa-linkedin" style="color: #0077b5;"></i> LinkedIn
+                </div>
+                <div class="qr-container" id="qr-linkedin"></div>
+                <div class="qr-url">Scan to connect</div>
+            </div>
+
+            <div class="qr-card">
+                <div class="qr-title">
+                    <i class="fab fa-instagram" style="color: #e1306c;"></i> Instagram
+                </div>
+                <div class="qr-container" id="qr-instagram"></div>
+                <div class="qr-url">Scan to follow</div>
+            </div>
+
+            <div class="qr-card">
+                <div class="qr-title">
+                    <i class="fab fa-github" style="color: #fff;"></i> GitHub
+                </div>
+                <div class="qr-container" id="qr-github"></div>
+                <div class="qr-url">Scan to view</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Contact Modal -->
+<div class="modal-overlay" id="modalOverlay">
+    <div class="modal-content" style="position: relative;">
+        <button class="modal-close" id="modalClose">&times;</button>
+        <h2 class="modal-title"><i class="fas fa-id-card"></i> Contact Details</h2>
+        <div class="contact-info">
+            <p><i class="fas fa-user"></i> <strong>Name:</strong> KM Rifat</p>
+            <p><i class="fas fa-envelope"></i> <strong>Email:</strong> rifatkhan.km.com@gmail.com</p>
+            <p><i class="fas fa-phone"></i> <strong>Phone:</strong> +880 1301830308</p>
+            <p><i class="fas fa-map-marker-alt"></i> <strong>Location:</strong>Gulshan 1, Dhaka 1212, Bangladesh</p>
+            <p><i class="fas fa-briefcase"></i> <strong>Profession:</strong> Web Developer / Designer</p>
+            <hr style="border: 1px solid rgba(255,255,255,0.2); margin: 20px 0;">
+            <p style="text-align: center; color: rgba(255,255,255,0.6);">
+                <i class="fas fa-info-circle"></i> Click any social button to connect!
+            </p>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Create floating particles
+    function createParticles() {
+        const container = document.getElementById('particles');
+        const particleCount = 50;
+
+        for (let i = 0; i < particleCount; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDuration = (Math.random() * 10 + 5) + 's';
+            particle.style.animationDelay = Math.random() * 10 + 's';
+            particle.style.width = (Math.random() * 4 + 2) + 'px';
+            particle.style.height = particle.style.width;
+            container.appendChild(particle);
+        }
+    }
+    createParticles();
+
+    // Generate QR Codes
+    function generateQRCodes() {
+        // LinkedIn QR
+        new QRCode(document.getElementById("qr-linkedin"), {
+            text: "https://www.linkedin.com/in/km-rifat-237624315?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+            width: 130,
+            height: 130,
+            colorDark : "#0077b5",
+            colorLight : "#ffffff",
+            correctLevel : QRCode.CorrectLevel.H
+        });
+
+        // Instagram QR
+        new QRCode(document.getElementById("qr-instagram"), {
+            text: "https://www.instagram.com/kmrifat7460?igsh=MTBkMjVlMDVoemYyYg==",
+            width: 130,
+            height: 130,
+            colorDark : "#e1306c",
+            colorLight : "#ffffff",
+            correctLevel : QRCode.CorrectLevel.H
+        });
+
+        // GitHub QR
+        new QRCode(document.getElementById("qr-github"), {
+            text: "https://github.com/kmrifat12",
+            width: 130,
+            height: 130,
+            colorDark : "#24292e",
+            colorLight : "#ffffff",
+            correctLevel : QRCode.CorrectLevel.H
+        });
+    }
+
+    // Generate QR codes after page loads
+    window.addEventListener('load', generateQRCodes);
+
+    // 3D Tilt Effect on Mouse Move
+    const mainCard = document.getElementById('mainCard');
+    const scene = document.querySelector('.scene');
+
+    scene.addEventListener('mousemove', (e) => {
+        const xAxis = (window.innerWidth / 2 - e.pageX) / 25;
+        const yAxis = (window.innerHeight / 2 - e.pageY) / 25;
+        mainCard.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+    });
+
+    scene.addEventListener('mouseleave', () => {
+        mainCard.style.transform = `rotateY(0deg) rotateX(0deg)`;
+        mainCard.style.transition = 'transform 0.5s ease';
+    });
+
+    scene.addEventListener('mouseenter', () => {
+        mainCard.style.transition = 'transform 0.1s ease';
+    });
+
+    // Name Click Effect
+    const nameText = document.getElementById('nameText');
+    nameText.addEventListener('click', function(e) {
+        const ripple = document.createElement('span');
+        ripple.className = 'click-ripple';
+        const rect = this.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        ripple.style.width = ripple.style.height = size + 'px';
+        ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+        ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+        this.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 600);
+
+        showNameAlert();
+    });
+
+    function showNameAlert() {
+        const alertDiv = document.createElement('div');
+        alertDiv.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: rgba(20, 20, 40, 0.95);
+                color: #fff;
+                padding: 30px 50px;
+                border-radius: 20px;
+                border: 2px solid rgba(138, 43, 226, 0.5);
+                font-size: 1.5rem;
+                z-index: 2000;
+                animation: fadeInUp 0.5s ease;
+                box-shadow: 0 20px 60px rgba(138, 43, 226, 0.3);
+                text-align: center;
+            `;
+        alertDiv.innerHTML = `
+                <i class="fas fa-user" style="font-size: 3rem; color: #667eea; margin-bottom: 15px; display: block;"></i>
+                <strong style="font-size: 2rem; color: #fff;">KM RIFAT</strong><br>
+                <span style="color: rgba(255,255,255,0.7); font-size: 1rem;">Welcome to my world!</span>
+            `;
+        document.body.appendChild(alertDiv);
+        setTimeout(() => {
+            alertDiv.style.animation = 'fadeOut 0.5s ease';
+            setTimeout(() => alertDiv.remove(), 500);
+        }, 2000);
+    }
+
+    // Contact Modal
+    const contactBtn = document.getElementById('contactBtn');
+    const modalOverlay = document.getElementById('modalOverlay');
+    const modalClose = document.getElementById('modalClose');
+
+    contactBtn.addEventListener('click', () => {
+        modalOverlay.classList.add('active');
+    });
+
+    modalClose.addEventListener('click', () => {
+        modalOverlay.classList.remove('active');
+    });
+
+    modalOverlay.addEventListener('click', (e) => {
+        if (e.target === modalOverlay) {
+            modalOverlay.classList.remove('active');
+        }
+    });
+
+    // Social Button Alert
+    function showAlert(platform) {
+        const alertDiv = document.createElement('div');
+        alertDiv.style.cssText = `
+                position: fixed;
+                bottom: 30px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: rgba(20, 20, 40, 0.95);
+                color: #fff;
+                padding: 15px 30px;
+                border-radius: 50px;
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                font-size: 1.1rem;
+                z-index: 2000;
+                animation: slideUp 0.3s ease;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            `;
+        alertDiv.innerHTML = `<i class="fas fa-link" style="color: #667eea; margin-right: 10px;"></i> ${platform} link added! Replace # with your URL.`;
+        document.body.appendChild(alertDiv);
+        setTimeout(() => {
+            alertDiv.style.animation = 'slideDown 0.3s ease';
+            setTimeout(() => alertDiv.remove(), 300);
+        }, 3000);
+    }
+
+    // Add fadeOut and slide animations
+    const style = document.createElement('style');
+    style.textContent = `
+            @keyframes fadeOut {
+                from { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+                to { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+            }
+            @keyframes slideUp {
+                from { transform: translateX(-50%) translateY(100px); opacity: 0; }
+                to { transform: translateX(-50%) translateY(0); opacity: 1; }
+            }
+            @keyframes slideDown {
+                from { transform: translateX(-50%) translateY(0); opacity: 1; }
+                to { transform: translateX(-50%) translateY(100px); opacity: 0; }
+            }
+        `;
+    document.head.appendChild(style);
+
+    // Parallax effect on scroll
+    window.addEventListener('scroll', () => {
+        const scrolled = window.pageYOffset;
+        const parallax = document.querySelector('.background-layer');
+        parallax.style.transform = `translateY(${scrolled * 0.5}px) scale(1.1)`;
+    });
+</script>
+</body>
+</html>
